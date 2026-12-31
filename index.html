@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6b20a8">
+<title>UPI Payment</title>
+<style>
+:root{--purple:#7023aa;--deep:#572080;--pale:#f3eafd;--line:#e9e5ed;--ink:#25212a;--muted:#77717d;}
+*{box-sizing:border-box}
+body{margin:0;background:#faf9fc;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.topbar{height:50px;background:linear-gradient(100deg,#67209d,#7b25b4);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:16px}
+.timer{display:flex;align-items:center;gap:9px;font-weight:600;letter-spacing:1px}
+.lang{border:1px solid rgba(255,255,255,.65);border-radius:20px;padding:5px 13px;font-size:13px}
+.wrap{max-width:580px;margin:0 auto;padding:16px 12px 30px}
+.amount{text-align:center;color:var(--deep);font-size:30px;font-weight:700;margin:4px 0 22px}
+.panel{background:#fff;border:1px solid #eeeaf1;border-radius:16px;overflow:hidden;margin-bottom:13px;box-shadow:0 1px 2px rgba(30,15,40,.025)}
+.panel-title{background:var(--pale);padding:13px 18px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:12px}
+.panel-title .ico{color:var(--purple);font-size:20px}
+.qr-area{padding:22px 15px 24px;display:flex;justify-content:center}
+.qr-area img{width:min( min(58vw,250px), 250px);height:auto;image-rendering:pixelated;display:block}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:12px 17px 20px}
+.app{min-height:67px;border:1px solid #dcd8e0;border-radius:12px;background:white;display:flex;align-items:center;justify-content:center;gap:10px;color:#25212a;text-decoration:none;font-size:19px;font-weight:500}
+.paytm{font-weight:800;letter-spacing:-1px;color:#153b68;font-size:21px} .paytm span{color:#00a9e0}
+.phonepe-mark{height:42px;width:42px;border-radius:50%;background:#5f259f;color:#fff;display:grid;place-items:center;font-size:25px;font-weight:700}
+.manual{padding:13px 18px 17px}
+.label{font-size:16px;color:#6e6872;margin:0 0 8px}
+.upi-row{display:flex;align-items:center;gap:8px;border:1px solid #eee;border-radius:10px;padding:8px 9px 8px 13px;box-shadow:0 1px 5px rgba(0,0,0,.04)}
+.upi-value{flex:1;min-width:0;overflow-wrap:anywhere;font-size:16px;color:#4e4952}
+.copy{border:0;border-radius:7px;background:var(--purple);color:white;padding:12px 17px;font-size:14px;cursor:pointer}
+.note{font-size:14px;color:#b08a4e;margin:9px 0 0}
+.helper{font-size:13px;color:var(--muted);line-height:1.5;padding:0 18px 16px}
+.expired{display:none;color:#b3261e;text-align:center;font-weight:600;margin:8px 0 0}
+.footer{text-align:center;color:#89838e;font-size:12px;padding:8px 12px 20px}
+@media(max-width:380px){.apps{gap:8px;padding-left:12px;padding-right:12px}.app{font-size:16px}.paytm{font-size:18px}.panel-title{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="timer"><span aria-hidden="true">◷</span><span id="countdown">10 : 00</span></div>
+  <span class="lang">UPI</span>
+</header>
+<main class="wrap">
+  <div class="amount">₹ 14,200.00</div>
+
+  <section class="panel">
+    <div class="panel-title"><span class="ico">▦</span> Scan QR Code to Pay</div>
+    <div class="qr-area"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAdYAAAHWCAIAAABFeD8NAAAKuUlEQVR4nO3dQY4bNxBA0UzgE/j+Z/QVOlsvAmISmvjF1nt7Sa1u6YObQn09z/MXAIW/6wsA+FwSDJCRYICMBANkJBggI8EAGQkGyEgwQEaCATISDJCRYICMBANkJBggI8EAGQkGyEgwQEaCATISDJCRYICMBANkJBggI8EAGQkGyEgwQEaCATISDJCRYICMBANkJBgg8+PcW//8+fPcmyd+/fr1v1+7czd2Pnetekbrb7S+qp3X7jj39Kvf1Y7qKVTO/QedggEyEgyQkWCAjAQDZCQYICPBABkJBshIMEBGggEyB6fj1s5Nm+yoZqvWnztzAmpt5nzUzAm3yo1zhudUv1inYICMBANkJBggI8EAGQkGyEgwQEaCATISDJCRYIBMNh239r7JnJm74yrnJs1ufL473rfD7X3//TWnYICMBANkJBggI8EAGQkGyEgwQEaCATISDJCRYIDM0Om4T3NuxuncRNC5Cbcbt7TN/L4z7xW/cwoGyEgwQEaCATISDJCRYICMBANkJBggI8EAGQkGyJiO+2Nu3NO1Y2ei79ws2Y6Zs2Q33km+zykYICPBABkJBshIMEBGggEyEgyQkWCAjAQDZCQYIDN0Om7mnNLazrRYtR1u5pa2mZv0Zl7V+3za3XAKBshIMEBGggEyEgyQkWCAjAQDZCQYICPBABkJBshk03Hv21u1M2lWvXbHzGueeZ93fu03XvPa+/77O5yCATISDJCRYICMBANkJBggI8EAGQkGyEgwQEaCATIHp+M+bQfUjvdtaZs50/Vp97niv/99TsEAGQkGyEgwQEaCATISDJCRYICMBANkJBggI8EAmWx33NrOzM/OZE61L2vmlNqNc2g7bpw0m7k5cG3mN6o4BQNkJBggI8EAGQkGyEgwQEaCATISDJCRYICMBANkvp7nqa/hP5u5W+zcbFW1aW3NVX3/tTtu/MVWzt2Nc8/XKRggI8EAGQkGyEgwQEaCATISDJCRYICMBANkJBggc3A6bub+t5kzXWsz92VVz3ftxvm3tZlXtaOaypt5r5yCATISDJCRYICMBANkJBggI8EAGQkGyEgwQEaCATJDd8fNnAiauWvrfXvY1t73zufcOKFasTsO4ONIMEBGggEyEgyQkWCAjAQDZCQYICPBABkJBshku+POzd6s3bj/beaM0znVhreZk4RrM/8L1W7AHdXMnlMwQEaCATISDJCRYICMBANkJBggI8EAGQkGyEgwQOZHfQH/x7k5lmpO6ca5rBsnoM7tu6uuuXrnT/vV2R0H8EISDJCRYICMBANkJBggI8EAGQkGyEgwQEaCATLZdNyN+9BmTuXtqLbDnZtS2zHzbqzNnOecuaGxer5rTsEAGQkGyEgwQEaCATISDJCRYICMBANkJBggI8EAmYPTcTdOqpy75mpP144bpwFnTl5VM2xr577R++7GOU7BABkJBshIMEBGggEyEgyQkWCAjAQDZCQYICPBAJlsd1w1i7JWTQRVs3Pn5pRmPt+1mc93R/WMql/7zmure+UUDJCRYICMBANkJBggI8EAGQkGyEgwQEaCATISDJD5ep7n0FvP3D11TjXzY7fY982cQnzfPjS+zykYICPBABkJBshIMEBGggEyEgyQkWCAjAQDZCQYIHNwd9zMyZxz81EzZ7rWqmc08169b/5t5j5DfucUDJCRYICMBANkJBggI8EAGQkGyEgwQEaCATISDJA5OB13biJo53Nv3NJ24zVXs1U7V1X9YqvnO/MfWqkm+pyCATISDJCRYICMBANkJBggI8EAGQkGyEgwQEaCATJfz/MceutqSq2a2pr5fXfeecfM73vOzKc/c99dpfr/rjkFA2QkGCAjwQAZCQbISDBARoIBMhIMkJFggIwEA2QO7o7bUU2qzJy8mjn/du5zb5z4mjk5ufPaGyf6buQUDJCRYICMBANkJBggI8EAGQkGyEgwQEaCATISDJAZOh23o5rMOTe3876ZrrUbdwOeu1c3TqndOCtYzd05BQNkJBggI8EAGQkGyEgwQEaCATISDJCRYICMBANkvp7nqa/hX1Qbz2ZuLav2oe2YOR818xl92q+uer7VO685BQNkJBggI8EAGQkGyEgwQEaCATISDJCRYICMBANkrtwd976tZTNVu9Ru3AC2du77ftp9ft9/0CkYICPBABkJBshIMEBGggEyEgyQkWCAjAQDZCQYIHNwOq7axbR27qqqmb21c9u0zn3uzjvvPN+Zm8fOzSieM/O/P5NTMEBGggEyEgyQkWCAjAQDZCQYICPBABkJBshIMEAm2x1X7cs6N1u1NnMqr5piOje1Ve0WmzlXWe2sO/fatWoWdIdTMEBGggEyEgyQkWCAjAQDZCQYICPBABkJBshIMEDm4HRcNbVVbQ+rzJxwu3E3YDUbuXbuF1s9o2qCsZp/W3MKBshIMEBGggEyEgyQkWCAjAQDZCQYICPBABkJBshku+PW3jc/U32jtRunAW/0aff53K/9xmnANadggIwEA2QkGCAjwQAZCQbISDBARoIBMhIMkJFggMzQ6bhz8zMz94OdM/Oqzs0pnZvLmrmjb0f1T1mbeVXnOAUDZCQYICPBABkJBshIMEBGggEyEgyQkWCAjAQDZL6e5zn01p82TVSZOUk4c6br3OeuVdvSdsx8+msz/6FrTsEAGQkGyEgwQEaCATISDJCRYICMBANkJBggI8EAmYPTcTtmThOdmxc6N3l1boqpuubKzImvmbsBd8z8vud+k07BABkJBshIMEBGggEyEgyQkWCAjAQDZCQYICPBAJlsOm7mlEs1w7Zj5jeaOe83c1Zwx40b3iozpy6dggEyEgyQkWCAjAQDZCQYICPBABkJBshIMEBGggEyQ3fH3ejGPWw3TrjtqPYKrr1vRnHHuTs5c/rRKRggI8EAGQkGyEgwQEaCATISDJCRYICMBANkJBgg8+PcW79vM1U1EbT+3HMTQTbp/SnvmzNcO3efZz6jHU7BABkJBshIMEBGggEyEgyQkWCAjAQDZCQYICPBAJmD03Fr1SzK2swNYOYMf3fuXp27z+emH9eqCcaZ/+6ZnIIBMhIMkJFggIwEA2QkGCAjwQAZCQbISDBARoIBMtl03Fq1W+xGM/eS3XhVN+7Kq8z8RjOvas0pGCAjwQAZCQbISDBARoIBMhIMkJFggIwEA2QkGCAzdDruRud2bd04K1jdjZmb1mZO1u3srKu+77npx3PfaM0pGCAjwQAZCQbISDBARoIBMhIMkJFggIwEA2QkGCBjOm6E921LW6umAW/cLVZtO6zuVTXhVn1fp2CAjAQDZCQYICPBABkJBshIMEBGggEyEgyQkWCAzNDpuGoiaMfM2Zudz632dK2du88zN7zdOP24NvMZVXfDKRggI8EAGQkGyEgwQEaCATISDJCRYICMBANkJBggk03H3bjF60bnZsnOPcEbp7Z23nn9fc/djRt39M2ccNvhFAyQkWCAjAQDZCQYICPBABkJBshIMEBGggEyEgyQ+Xqep74GgA/lFAyQkWCAjAQDZCQYICPBABkJBshIMEBGggEyEgyQkWCAjAQDZCQYICPBABkJBshIMEBGggEyEgyQkWCAjAQDZCQYICPBABkJBshIMEBGggEyEgyQkWCAjAQDZCQYICPBAJl/ACvvoK1veApfAAAAAElFTkSuQmCC" alt="UPI QR code for sahaakash9337@okhdfcbank"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title"><span class="ico">▦</span> Pay via UPI App</div>
+    <div class="apps">
+      <a class="app" href="upi://pay?pa=sahaakash9337@okhdfcbank&amp;cu=INR" aria-label="Pay with Paytm">
+        <span class="paytm">pay<span>t</span>m</span><span>Paytm</span>
+      </a>
+      <a class="app" href="upi://pay?pa=sahaakash9337@okhdfcbank&amp;cu=INR" aria-label="Pay with PhonePe">
+        <span class="phonepe-mark">पे</span><span>PhonePe</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title"><span class="ico">✎</span> Manual Transfer</div>
+    <div class="manual">
+      <p class="label">UPI ID</p>
+      <div class="upi-row">
+        <span class="upi-value" id="upiId">sahaakash9337@okhdfcbank</span>
+        <button class="copy" type="button" id="copyBtn">COPY</button>
+      </div>
+      <p class="note">Please verify the UPI ID in your payment app before paying.</p>
+    </div>
+  </section>
+  <p class="expired" id="expired">This payment session timer has ended. Refresh the page to start a new 10-minute session.</p>
+  <p class="helper">This is an independent UPI payment page. Payments are completed in your UPI app; this page does not collect payment credentials or confirm transactions.</p>
+</main>
+<footer class="footer">UPI payment instructions · Verify recipient details before sending</footer>
+<script>
+let remaining = 600;
+const countdown = document.getElementById('countdown');
+const expired = document.getElementById('expired');
+function tick(){
+  const m = Math.floor(remaining / 60);
+  const s = remaining % 60;
+  countdown.textContent = String(m).padStart(2,'0') + ' : ' + String(s).padStart(2,'0');
+  if (remaining <= 0) {
+    expired.style.display = 'block';
+    clearInterval(timer);
+    return;
+  }
+  remaining--;
+}
+tick();
+const timer = setInterval(tick, 1000);
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('copyBtn');
+  try {
+    await navigator.clipboard.writeText(document.getElementById('upiId').textContent);
+    btn.textContent = 'COPIED';
+    setTimeout(() => btn.textContent = 'COPY', 1500);
+  } catch(e) {
+    btn.textContent = 'SELECT ID';
+  }
+});
+</script>
+</body>
+</html>
